@@ -72,6 +72,14 @@ cobordisms:
   finite label type over a commutative ring, proves that connected genus words
   evaluate by the label cardinality, and turns label permutations into
   Frobenius and interpreted-theory isomorphisms.
+- `FiniteDiagonalTrace.lean` closes any linear endomorphism of the diagonal
+  theory using the unit, comultiplication, action on one leg, symmetry,
+  multiplication, and counit. The result is the ordinary linear trace times
+  the identity on the monoidal unit. Closing a label permutation counts its
+  fixed labels in the coefficient ring, independently of the handle power.
+  A permutation without fixed labels gives zero. The converse can fail in
+  positive characteristic: the identity on two labels has trace zero in
+  characteristic two. This calculation is not a ribbon trace comparison.
 - `Cob2OrdinaryShadow.lean` gives a conditional comparison interface: supplied
   strong braided monoidal source, sector, and decategorification functors
   compose to an ordinary theory whose generator carries a reconstructed
@@ -169,6 +177,7 @@ cobordisms:
 | `RequestProject/DijkgraafWittenSymmetric.lean` | Base-to-symmetric functor bridge and transported torus/genus evaluations |
 | `RequestProject/DijkgraafWittenDisconnected.lean` | Disconnected genus-list evaluations through the packaged symmetric theory |
 | `RequestProject/FiniteDiagonalFrobenius.lean` | Finite-label diagonal Frobenius data, cardinality evaluations, and relabeling isomorphisms |
+| `RequestProject/FiniteDiagonalTrace.lean` | Linear trace, cyclicity, genus closure and permutation fixed labels |
 | `RequestProject/Cob2OrdinaryShadow.lean` | Conditional ordinary-shadow composition and Frobenius reconstruction interface |
 | `RequestProject/Cob2GeometricPrelude.lean` | Unoriented smooth one-manifolds, surfaces with boundary, boundary parametrizations, and cylinder carrier |
 | `RequestProject/Cob2OrientedGeometricPrelude.lean` | Locally compatible tangent orientations, reversal, diffeomorphism preservation, and oriented carriers |
@@ -293,6 +302,22 @@ cobordisms:
 ```bash
 lake exe cache get
 lake build
+```
+
+To inspect the finite diagonal trace dependencies after building:
+
+```bash
+lake env lean --stdin <<'LEAN'
+import RequestProject.FiniteDiagonalTrace
+open FiniteDiagonalFrobenius
+#print axioms diagonalClosure_eq_trace
+#print axioms diagonalClosure_eq_smul_id
+#print axioms diagonalClosure_cyclic
+#print axioms relabel_trace
+#print axioms relabel_closure
+#print axioms relabel_closure_fixedPointFree
+#print axioms identity_closure_eq_genusWord
+LEAN
 ```
 
 The GitHub Actions workflow runs the full `lake build` on pushes and pull
